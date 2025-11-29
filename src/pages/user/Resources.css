@@ -89,6 +89,16 @@
   color: var(--text-medium);
 }
 
+.material-filename {
+  color: var(--primary-blue);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.material-actions {
+  margin-top: 0.5rem;
+}
+
 .material-link {
   display: inline-flex;
   align-items: center;
@@ -102,6 +112,8 @@
   font-size: 0.9rem;
   font-weight: 600;
   transition: all 0.3s ease;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .material-link:hover {

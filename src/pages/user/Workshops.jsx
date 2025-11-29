@@ -17,6 +17,13 @@ const Workshops = () => {
       return;
     }
     loadWorkshops();
+    
+    // Refresh workshops periodically to catch new ones
+    const interval = setInterval(() => {
+      loadWorkshops();
+    }, 2000); // Check every 2 seconds
+    
+    return () => clearInterval(interval);
   }, [navigate]);
 
   const loadWorkshops = () => {

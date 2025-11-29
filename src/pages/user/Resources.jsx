@@ -16,6 +16,13 @@ const Resources = () => {
       return;
     }
     loadMaterials();
+    
+    // Refresh materials periodically to catch new uploads
+    const interval = setInterval(() => {
+      loadMaterials();
+    }, 2000); // Check every 2 seconds
+    
+    return () => clearInterval(interval);
   }, [navigate]);
 
   const loadMaterials = () => {
@@ -68,18 +75,38 @@ const Resources = () => {
                   <p className="material-description">{material.description}</p>
                   <div className="material-meta">
                     <span className="material-type">{material.type}</span>
+                    {material.fileName && <span className="material-filename">{material.fileName}</span>}
                     <span className="material-date">Uploaded: {formatDate(material.uploadedAt)}</span>
                   </div>
-                  {material.link && (
-                    <a
-                      href={material.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="material-link"
-                    >
-                      <FaDownload />
-                      <span>Access Resource</span>
-                    </a>
+                  {(material.link || material.fileData) && (
+                    <div className="material-actions">
+                      {material.fileData ? (
+                        <button
+                          onClick={() => {
+                            const link = document.createElement('a');
+                            link.href = material.fileData;
+                            link.download = material.fileName || 'download';
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                          }}
+                          className="material-link"
+                        >
+                          <FaDownload />
+                          <span>Download File</span>
+                        </button>
+                      ) : (
+                        <a
+                          href={material.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="material-link"
+                        >
+                          <FaDownload />
+                          <span>Open Link</span>
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>

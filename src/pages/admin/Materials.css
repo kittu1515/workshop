@@ -109,6 +109,16 @@
   color: var(--text-medium);
 }
 
+.material-filename {
+  color: var(--primary-blue);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.material-actions {
+  margin-top: 0.5rem;
+}
+
 .material-link {
   display: inline-flex;
   align-items: center;
@@ -122,6 +132,8 @@
   font-size: 0.9rem;
   transition: all 0.3s ease;
   font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .material-link:hover {
@@ -188,6 +200,107 @@
   color: var(--primary-blue-dark);
   margin-bottom: 1.5rem;
   font-weight: 700;
+}
+
+.upload-type-selector {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.type-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--lighter-blue);
+  border: 2px solid var(--gray-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  color: var(--text-medium);
+  font-family: inherit;
+}
+
+.type-btn:hover {
+  border-color: var(--primary-blue-light);
+  background-color: var(--light-blue);
+}
+
+.type-btn.active {
+  background-color: var(--primary-blue);
+  color: var(--white);
+  border-color: var(--primary-blue);
+}
+
+.type-btn svg {
+  font-size: 1.1rem;
+}
+
+.file-upload-area {
+  position: relative;
+}
+
+.file-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.file-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  border: 2px dashed var(--gray-border);
+  border-radius: 8px;
+  background-color: var(--lighter-blue);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.file-upload-label:hover {
+  border-color: var(--primary-blue);
+  background-color: var(--light-blue);
+}
+
+.file-upload-label svg {
+  font-size: 2rem;
+  color: var(--primary-blue);
+}
+
+.file-upload-label span {
+  color: var(--text-medium);
+  font-size: 0.9rem;
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--lighter-blue);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+}
+
+.material-filename {
+  color: var(--primary-blue);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.material-actions {
+  margin-top: 0.5rem;
 }
 
 .form-group {
